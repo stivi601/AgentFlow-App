@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Helper: user is authenticated ──
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // ── Meeting audio recordings ──
+    // Path: juntas_audio/{userId}/{juntaId}/{filename}
+    match /juntas_audio/{userId}/{juntaId}/{fileName} {
+      // Only the owner can upload/read their own recordings
+      allow read: if isAuth() && request.auth.uid == userId;
+      allow write: if isAuth() 
+                   && request.auth.uid == userId
+                   && request.resource.size < 200 * 1024 * 1024  // Max 200MB
+                   && request.resource.contentType.matches('audio/.*');
+    }
+
+    // ── Quick voice commands ──
+    // Path: quick_voice/{userId}/{voiceId}/{filename}
+    match /quick_voice/{userId}/{voiceId}/{fileName} {
+      // Only the owner can upload their voice clips
+      allow read: if isAuth() && request.auth.uid == userId;
+      allow write: if isAuth()
+                   && request.auth.uid == userId
+                   && request.resource.size < 10 * 1024 * 1024   // Max 10MB (short clips)
+                   && request.resource.contentType.matches('audio/.*');
+    }
+
+    // ── Deny everything else ──
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper: user is authenticated
+    function isAuth() {
+      return request.auth != null;
+    }
+    
+    // Helper: user owns the document (multi-tenant isolation)
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+    
+    // Users collection: users can only read/write their own profile
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      
+      // AI Memory: interaction logs (subcollection)
+      match /interacciones/{interaccionId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    
+    // Tasks collection: strict user_id isolation
+    match /tareas/{taskId} {
+      allow read, write: if isAuth() && resource.data.user_id == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.user_id == request.auth.uid;
+    }
+    
+    // Meeting recordings: strict user_id isolation  
+    match /juntas_audio/{juntaId} {
+      allow read, write: if isAuth() && resource.data.user_id == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.user_id == request.auth.uid;
+    }
+    
+    // Calendar events: strict user_id isolation
+    match /eventos_calendario/{eventoId} {
+      allow read, write: if isAuth() && resource.data.user_id == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.user_id == request.auth.uid;
+    }
+    
+    // Branches (Ramas): strict user_id isolation
+    match /ramas/{ramaId} {
+      allow read, write: if isAuth() && resource.data.user_id == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.user_id == request.auth.uid;
+    }
+    
+    // Time tracking sessions: strict user_id isolation
+    match /sesiones_tiempo/{sesionId} {
+      allow read, write: if isAuth() && resource.data.user_id == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.user_id == request.auth.uid;
+    }
+  }
+}

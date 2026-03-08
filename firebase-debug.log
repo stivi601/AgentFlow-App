@@ -1,0 +1,118 @@
+[debug] [2026-03-08T23:09:23.395Z] ----------------------------------------------------------------------
+[debug] [2026-03-08T23:09:23.397Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\jebac\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy
+[debug] [2026-03-08T23:09:23.397Z] CLI Version:   15.6.0
+[debug] [2026-03-08T23:09:23.397Z] Platform:      win32
+[debug] [2026-03-08T23:09:23.397Z] Node Version:  v24.11.1
+[debug] [2026-03-08T23:09:23.397Z] Time:          Sun Mar 08 2026 17:09:23 GMT-0600 (hora estándar central)
+[debug] [2026-03-08T23:09:23.397Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-03-08T23:09:25.787Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-03-08T23:09:25.787Z] > authorizing via signed-in user (jebacriper@gmail.com)
+[debug] [2026-03-08T23:09:25.787Z] [iam] checking project agentflow-saas for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebase.projects.update","firebaseauth.configs.update","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]
+[debug] [2026-03-08T23:09:25.788Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:25.788Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:25.789Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas:testIamPermissions [none]
+[debug] [2026-03-08T23:09:25.789Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas:testIamPermissions  x-goog-user-project=agentflow-saas
+[debug] [2026-03-08T23:09:25.789Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebase.projects.update","firebaseauth.configs.update","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2026-03-08T23:09:26.143Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas:testIamPermissions 200
+[debug] [2026-03-08T23:09:26.143Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebase.projects.update","firebaseauth.configs.update","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2026-03-08T23:09:26.143Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.143Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.143Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/agentflow-saas/serviceAccounts/agentflow-saas@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2026-03-08T23:09:26.143Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/agentflow-saas/serviceAccounts/agentflow-saas@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2026-03-08T23:09:26.518Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/agentflow-saas/serviceAccounts/agentflow-saas@appspot.gserviceaccount.com:testIamPermissions 200
+[debug] [2026-03-08T23:09:26.518Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/agentflow-saas/serviceAccounts/agentflow-saas@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[info] 
+[info] === Deploying to 'agentflow-saas'...
+[info] 
+[info] i  deploying storage, firestore, functions, auth 
+[info] i  storage: ensuring required API firebasestorage.googleapis.com is enabled... 
+[debug] [2026-03-08T23:09:26.519Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.519Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.520Z] >>> [apiv2][query] GET https://firebasestorage.googleapis.com/v1alpha/projects/agentflow-saas/defaultBucket [none]
+[debug] [2026-03-08T23:09:26.763Z] <<< [apiv2][status] GET https://firebasestorage.googleapis.com/v1alpha/projects/agentflow-saas/defaultBucket 200
+[debug] [2026-03-08T23:09:26.763Z] <<< [apiv2][body] GET https://firebasestorage.googleapis.com/v1alpha/projects/agentflow-saas/defaultBucket {"name":"projects/agentflow-saas/defaultBucket","location":"US-CENTRAL1","bucket":{"name":"projects/agentflow-saas/buckets/agentflow-saas.firebasestorage.app"},"storageClass":"REGIONAL"}
+[info] i  firebase.storage: checking storage.rules for compilation errors... 
+[debug] [2026-03-08T23:09:26.763Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.763Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:26.764Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test [none]
+[debug] [2026-03-08T23:09:26.764Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test [omitted]
+[debug] [2026-03-08T23:09:27.013Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test 200
+[debug] [2026-03-08T23:09:27.013Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test {}
+[info] +  firebase.storage: rules file storage.rules compiled successfully 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-03-08T23:09:27.014Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.014Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.014Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/agentflow-saas/databases/(default) [none]
+[debug] [2026-03-08T23:09:27.389Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/agentflow-saas/databases/(default) 200
+[debug] [2026-03-08T23:09:27.390Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/agentflow-saas/databases/(default) {"name":"projects/agentflow-saas/databases/(default)","uid":"e588ee85-7b74-40f6-a128-701ea7016ec9","createTime":"2026-03-07T04:01:06.167043Z","updateTime":"2026-03-07T04:01:06.167043Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-03-08T22:09:26.606330Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"ILDmwYW2kZMDMOzOvOLzjJMD"}
+[info] i  firestore: reading indexes from firestore.indexes.json... 
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-03-08T23:09:27.391Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.391Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.391Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test [none]
+[debug] [2026-03-08T23:09:27.391Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test [omitted]
+[debug] [2026-03-08T23:09:27.499Z] <<< [apiv2][status] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test 200
+[debug] [2026-03-08T23:09:27.499Z] <<< [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/agentflow-saas:test {}
+[info] +  cloud.firestore: rules file firestore.rules compiled successfully 
+[debug] [2026-03-08T23:09:27.499Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.499Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.499Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas [none]
+[debug] [2026-03-08T23:09:27.598Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas 200
+[debug] [2026-03-08T23:09:27.598Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/agentflow-saas {"projectNumber":"1047134120780","projectId":"agentflow-saas","lifecycleState":"ACTIVE","name":"AgentFlow Productividad","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2026-03-07T02:16:37.171293Z"}
+[info] i  functions: preparing codebase default for deployment 
+[info] i  functions: ensuring required API cloudfunctions.googleapis.com is enabled... 
+[info] i  functions: ensuring required API cloudbuild.googleapis.com is enabled... 
+[info] i  artifactregistry: ensuring required API artifactregistry.googleapis.com is enabled... 
+[debug] [2026-03-08T23:09:27.599Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.599Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.599Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/agentflow-saas/adminSdkConfig [none]
+[debug] [2026-03-08T23:09:27.948Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/agentflow-saas/adminSdkConfig 200
+[debug] [2026-03-08T23:09:27.948Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/agentflow-saas/adminSdkConfig {"projectId":"agentflow-saas","storageBucket":"agentflow-saas.firebasestorage.app"}
+[debug] [2026-03-08T23:09:27.948Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.948Z] Checked if tokens are valid: true, expires at: 1773012920823
+[debug] [2026-03-08T23:09:27.948Z] >>> [apiv2][query] GET https://runtimeconfig.googleapis.com/v1beta1/projects/agentflow-saas/configs [none]
+[debug] [2026-03-08T23:09:28.194Z] <<< [apiv2][status] GET https://runtimeconfig.googleapis.com/v1beta1/projects/agentflow-saas/configs 200
+[debug] [2026-03-08T23:09:28.194Z] <<< [apiv2][body] GET https://runtimeconfig.googleapis.com/v1beta1/projects/agentflow-saas/configs {}
+[debug] [2026-03-08T23:09:28.195Z] Validating nodejs source
+[warn] !  functions: Runtime Node.js 20 will be deprecated on 2026-04-30 and will be decommissioned on 2026-10-30, after which you will not be able to deploy without upgrading. Consider upgrading now to avoid disruption. See https://cloud.google.com/functions/docs/runtime-support for full details on the lifecycle policy 
+[warn] !  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory. 
+[warn] !  functions: Please note that there will be breaking changes when you upgrade. 
+[debug] [2026-03-08T23:09:28.746Z] > [functions] package.json contents: {
+  "name": "functions",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "axios": "^1.6.0",
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^5.0.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "groq-sdk": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/fluent-ffmpeg": "^2.1.24",
+    "@types/node": "20.11.24",
+    "typescript": "^5.3.3"
+  },
+  "private": true
+}
+[debug] [2026-03-08T23:09:28.746Z] Building nodejs source
+[info] i  functions: Loading and analyzing source code for codebase default to determine what to deploy 
+[debug] [2026-03-08T23:09:28.747Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-03-08T23:09:28.751Z] Found firebase-functions binary at 'E:\Stivi\001 TRABAJOS\ASISTENTE PERSONAL\agentflow\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8127
+
+[debug] [2026-03-08T23:09:29.324Z] Got response from /__/functions.yaml {"endpoints":{"processAudioFile":{"platform":"gcfv2","availableMemoryMb":2048,"timeoutSeconds":540,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"GROQ_API_KEY"},{"key":"OPENROUTER_API_KEY"}],"labels":{},"eventTrigger":{"eventType":"google.cloud.storage.object.v1.finalized","eventFilters":{"bucket":"agentflow-saas.firebasestorage.app"},"retry":false},"entryPoint":"processAudioFile"},"processQuickVoice":{"platform":"gcfv2","availableMemoryMb":256,"timeoutSeconds":60,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"GROQ_API_KEY"},{"key":"OPENROUTER_API_KEY"}],"labels":{},"eventTrigger":{"eventType":"google.cloud.storage.object.v1.finalized","eventFilters":{"bucket":"agentflow-saas.firebasestorage.app"},"retry":false},"entryPoint":"processQuickVoice"},"generateWelcomeMessage":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","secretEnvironmentVariables":[{"key":"OPENROUTER_API_KEY"}],"labels":{},"eventTrigger":{"eventType":"google.cloud.firestore.document.v1.written","eventFilters":{"database":"(default)","namespace":"(default)"},"eventFilterPathPatterns":{"document":"users/{userId}"},"retry":false},"entryPoint":"generateWelcomeMessage"},"dailyBriefingNotification":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","secretEnvironmentVariables":[{"key":"OPENROUTER_API_KEY"}],"labels":{},"scheduleTrigger":{"schedule":"0 7 * * *","retryConfig":{},"timeZone":"America/Mexico_City"},"entryPoint":"dailyBriefingNotification"},"taskReminderCheck":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"scheduleTrigger":{"schedule":"0 */2 9-21 * *","retryConfig":{},"timeZone":"America/Mexico_City"},"entryPoint":"taskReminderCheck"},"aiDecomposeTask":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","secretEnvironmentVariables":[{"key":"OPENROUTER_API_KEY"}],"labels":{},"eventTrigger":{"eventType":"google.cloud.firestore.document.v1.written","eventFilters":{"database":"(default)","namespace":"(default)"},"eventFilterPathPatterns":{"document":"tareas/{taskId}"},"retry":false},"entryPoint":"aiDecomposeTask"}},"specVersion":"v1alpha1","requiredAPIs":[{"api":"cloudscheduler.googleapis.com","reason":"Needed for scheduled functions."}],"extensions":{},"params":[{"type":"secret","name":"GROQ_API_KEY"},{"type":"secret","name":"OPENROUTER_API_KEY"}]}
